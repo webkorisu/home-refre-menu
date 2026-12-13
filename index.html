@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <!-- © 2026 YUCCHI. 無断複製・再配布禁止 -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light only">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>ホームリフレメニュー | Home Refre Menu | ✿ YUCCHI ✿</title>
+  <meta name="description" content="ホームリフレメニュー：メニューを選んでセット数を入れるだけ。合計時間と料金がわかり、注文内容をLINEで送れる無料アプリ。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light only;
+      /* カラーパレット 15 Ocean Breeze */
+      --bg: #E6F0F0;
+      --surface: #FFFFFF;
+      --primary: #4F8792;        /* #B8D4D9 をくすませて濃くした色（ボタン用） */
+      --primary-soft: #D4E6EB;
+      --secondary: #E8F4F4;
+      --pink: #F2E8E8;
+      --text: #4A5F65;
+      --text-sub: #607880;
+      --border: #C4DADE;
+      --brand: #B47C8C;
+      --radius: 18px;
+      --radius-sm: 12px;
+    }
+    @media (prefers-color-scheme: dark) {
+      html { background: #E6F0F0 !important; }
+      body { background-color: #E6F0F0 !important; color: #4A5F65 !important; }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--bg); }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', 'Hiragino Kaku Gothic ProN', sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      padding-bottom: calc(150px + env(safe-area-inset-bottom));
+      -webkit-text-size-adjust: 100%;
+    }
+    .wrap { max-width: 640px; margin: 0 auto; padding: 0 16px; }
+
+    /* ===== ヘッダー ===== */
+    header { text-align: center; padding: 18px 20px 12px; }
+    @media (min-width: 680px) { header { padding: 36px 20px 12px; } }
+    header h1 {
+      font-size: clamp(17px, 4vw, 22px);
+      font-weight: 500;
+      color: var(--text);
+      letter-spacing: .10em;
+      line-height: 1.4;
+      margin-bottom: 5px;
+    }
+    header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(22px, 5vw, 36px);
+      font-weight: 400;
+      color: var(--text);
+      letter-spacing: .14em;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+    header .title-ja-sub {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      letter-spacing: .06em;
+      opacity: .65;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    header .title-ja-sub::before,
+    header .title-ja-sub::after {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: currentColor;
+      opacity: .45;
+      flex-shrink: 0;
+    }
+    @media (max-width: 420px) {
+      header .title-ja-sub { font-size: 13px; gap: 8px; }
+      header .title-ja-sub::before, header .title-ja-sub::after { width: 16px; }
+    }
+    header .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--brand);
+      padding-top: 0;
+      display: inline-block;
+      line-height: 1.4;
+      text-decoration: none;
+      transition: opacity .15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    header .brand .brand-deco { font-size: .75em; display: inline-block; vertical-align: .05em; }
+    @media (hover: hover) { header .brand:hover { opacity: .65; } }
+    header .data-hint {
+      font-size: 10px;
+      color: var(--text-sub);
+      opacity: .85;
+      letter-spacing: .04em;
+      margin-top: 10px;
+      line-height: 1.7;
+      text-align: center;
+      padding: 0 16px;
+    }
+
+    /* ===== 説明 ===== */
+    .note {
+      font-size: clamp(10px, 2.8vw, 13px);
+      color: var(--text);
+      background: #fff;
+      border: 1.5px dashed #B8D4D9;
+      border-radius: var(--radius);
+      padding: 14px 8px 16px;
+      margin: 6px 0 18px;
+      line-height: 2.1;
+      text-align: center;
+      letter-spacing: .02em;
+    }
+    .note .ln { display: flex; align-items: center; justify-content: flex-start; gap: 6px; white-space: nowrap; }
+    .note .ln-wrap { width: fit-content; max-width: 100%; margin: 0 auto; text-align: left; }
+    .note .deco { color: var(--brand); opacity: .55; flex-shrink: 0; position: relative; top: 0; }
+    @media (max-width: 340px) { .note .ln { white-space: normal; } }
+    .plus-chip {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 20px; height: 20px; border-radius: 50%;
+      background: var(--primary); vertical-align: middle; position: relative; top: -1px; margin: 0 1px;
+    }
+    .plus-chip svg { stroke: #fff; fill: none; stroke-width: 2.4; stroke-linecap: round; }
+
+    /* ===== カード ===== */
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .name-card { padding: 14px 16px; display: flex; align-items: center; gap: 10px; }
+    .name-card label { font-size: 13px; font-weight: 700; color: var(--text-sub); letter-spacing: .06em; white-space: nowrap; }
+    .name-card input {
+      flex: 1; min-width: 0;
+      font-family: inherit;
+      font-size: 16px;
+      color: var(--text);
+      background: var(--secondary);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px 10px;
+      outline: none;
+    }
+    .name-card input:focus { border-color: var(--primary); background: #fff; }
+    .name-card .sama { font-size: 14px; color: var(--text-sub); }
+
+    .name-card label .req { display: inline-block; margin-left: 6px; font-size: 10px; font-weight: 500; color: var(--brand); border: 1px solid currentColor; border-radius: 6px; padding: 0 6px; line-height: 1.6; vertical-align: 1px; }
+    .name-card input.err { border-color: var(--brand); background: var(--pink); }
+    .name-hint { font-size: 11px; color: var(--text-sub); letter-spacing: .04em; text-align: right; margin: 6px 4px 0; }
+
+    .acc { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-top: 10px; }
+    .acc:first-of-type { margin-top: 22px; }
+    .acc-btn {
+      width: 100%; background: none; border: none; cursor: pointer;
+      display: flex; align-items: center; gap: 10px;
+      padding: 14px 16px; font-family: inherit; color: var(--text);
+      -webkit-tap-highlight-color: transparent; transition: background .15s;
+    }
+    .acc-btn:hover { background: #F1F8F8; }
+    .acc-title { font-size: 15px; font-weight: 700; letter-spacing: .10em; }
+    .acc-badge {
+      min-width: 22px; height: 22px; padding: 0 7px; border-radius: 11px;
+      background: var(--primary); color: #fff; font-size: 12px; font-weight: 700;
+      display: none; align-items: center; justify-content: center; line-height: 1;
+    }
+    .acc-badge.show { display: inline-flex; }
+    .acc-arrow { margin-left: auto; font-size: 10px; color: var(--text-sub); opacity: .6; transition: transform .25s ease; }
+    .acc.open .acc-arrow { transform: rotate(180deg); }
+    .acc-body { display: none; border-top: 1px solid var(--border); }
+    .acc.open .acc-body { display: block; }
+
+    .sec-div { display: flex; align-items: center; gap: 10px; margin: 26px 0 14px; }
+    .sec-div span {
+      font-size: 12px; font-weight: 700; color: var(--text-sub);
+      white-space: nowrap; letter-spacing: .10em;
+    }
+    .sec-div::before, .sec-div::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    /* ===== メニュー行 ===== */
+    .row { display: flex; align-items: center; gap: 10px; padding: 10px 12px 10px 10px; border-top: 1px solid var(--border); transition: background .15s; }
+    .row:first-child { border-top: none; }
+    .row.on { background: var(--secondary); }
+    .no { width: 22px; text-align: right; font-size: 11px; color: var(--text-sub); opacity: .7; flex-shrink: 0; }
+    .info { flex: 1; min-width: 0; }
+    .nm { font-size: 15px; font-weight: 500; line-height: 1.45; }
+    .meta { font-size: 12px; color: var(--text-sub); letter-spacing: .03em; }
+    .tip { font-size: 11px; color: var(--text-sub); opacity: .85; line-height: 1.5; margin-top: 1px; }
+    .stepper { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .step-btn {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text-sub);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform .1s, background .15s;
+    }
+    .step-btn svg { stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
+    .step-btn.plus { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .step-btn:active { transform: scale(.93); }
+    .step-btn[disabled] { opacity: .35; cursor: default; }
+    .cnt { min-width: 26px; text-align: center; font-size: 17px; font-weight: 700; color: var(--text); opacity: .35; }
+    .row.on .cnt { opacity: 1; }
+
+    .small-link {
+      display: block; margin: -2px auto 0;
+      background: none; border: none;
+      font-family: inherit; font-size: 12px; color: var(--text-sub);
+      letter-spacing: .06em; text-decoration: underline; text-underline-offset: 3px;
+      padding: 14px 24px; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ===== 下の合計バー ===== */
+    .bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+      background: rgba(255,255,255,.97);
+      border-top: 1.5px solid var(--border);
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    }
+    .bar-in { max-width: 640px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+    .bar-sum { flex: 1; min-width: 0; line-height: 1.35; }
+    .bar-time { font-size: 12px; color: var(--text-sub); letter-spacing: .04em; }
+    .bar-price { font-size: 20px; font-weight: 700; color: var(--text); letter-spacing: .02em; }
+
+    /* ===== ボタン ===== */
+    .btn {
+      font-family: inherit; font-size: 14px; font-weight: 700; letter-spacing: .06em;
+      border-radius: 12px; border: 1.5px solid var(--primary);
+      background: var(--primary); color: #fff;
+      padding: 12px 22px 14px;
+      cursor: pointer; -webkit-tap-highlight-color: transparent;
+      transition: background .15s, transform .1s;
+    }
+    .btn:active { transform: scale(.97); }
+    .btn[disabled] { opacity: .4; cursor: default; }
+    .btn.ghost { background: #fff; color: var(--text-sub); border-color: var(--border); }
+    .btn.block { display: block; width: 100%; }
+
+    /* ===== モーダル ===== */
+    .overlay {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(74,95,101,.38);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .overlay.open { display: flex; }
+    .modal {
+      background: #fff; border-radius: var(--radius);
+      width: 100%; max-width: 340px;
+      max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px);
+      overflow-y: auto;
+      padding: 20px 18px 10px;
+    }
+    .modal h3 { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 400; letter-spacing: .14em; text-align: center; line-height: 1.2; }
+    .modal .sub { text-align: center; font-size: 13px; color: var(--text-sub); letter-spacing: .08em; margin-bottom: 12px; }
+    .modal .msg { text-align: center; font-size: 13px; line-height: 1.9; margin: 10px 0 16px; text-wrap: balance; word-break: auto-phrase; }
+    .o-name { text-align: center; font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+    .o-list { border-top: 1px solid var(--border); }
+    .o-line { display: flex; justify-content: space-between; gap: 10px; padding: 8px 2px; border-bottom: 1px solid var(--border); font-size: 14px; }
+    .o-line .l small { display: block; font-size: 11px; color: var(--text-sub); }
+    .o-line .r { white-space: nowrap; font-weight: 500; }
+    .o-total { margin: 12px 0 14px; background: var(--secondary); border-radius: 10px; padding: 10px 14px; }
+    .o-total div { display: flex; justify-content: space-between; font-size: 14px; }
+    .o-total .big { font-size: 20px; font-weight: 700; }
+    .m-btns { display: flex; flex-direction: column; gap: 8px; }
+    .m-back { background: none; border: none; font-family: inherit; font-size: 13px; color: var(--text-sub); letter-spacing: .06em; padding: 12px 0 14px; cursor: pointer; }
+    .m-hint { font-size: 11px; color: var(--text-sub); text-align: center; line-height: 1.7; margin-top: 8px; }
+    .m-row2 { display: flex; gap: 8px; }
+    .m-row2 .btn { flex: 1; padding-left: 8px; padding-right: 8px; }
+
+    /* ===== トースト ===== */
+    .share-toast {
+      position: fixed; left: 0; top: 0; z-index: 10000;
+      background: var(--text); color: #fff;
+      font-size: 11px; letter-spacing: .04em;
+      padding: 6px 12px; border-radius: 8px;
+      white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s;
+    }
+    .share-toast.show { opacity: .92; }
+
+    /* ===== 説明の開閉・フッター ===== */
+    .foot { max-width: 640px; margin: 24px auto 0; padding: 0 16px; }
+    .foot-stack { display: flex; flex-direction: column; gap: 6px; }
+    .data-note { width: 100%; border-radius: var(--radius-sm); overflow: hidden; border: 1.5px solid var(--border); background: var(--surface); margin-bottom: 2px; }
+    .data-note-btn {
+      width: 100%; background: none; border: none; padding: 11px 16px;
+      font-family: inherit; font-size: 12px; font-weight: 700; color: var(--text-sub);
+      cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+      letter-spacing: .06em; transition: background .15s;
+    }
+    .data-note-btn:hover { background: #F1F8F8; }
+    .data-note-arrow { font-size: 10px; transition: transform .25s ease; display: inline-block; color: var(--text-sub); opacity: .6; }
+    .data-note.open .data-note-arrow { transform: rotate(180deg); }
+    .data-note-body { display: none; padding: 12px 16px 14px; font-size: 11px; color: var(--text-sub); line-height: 2.0; border-top: 1px solid var(--border); }
+    .data-note.open .data-note-body { display: block; }
+    .data-note-body p { margin-bottom: 6px; }
+    .data-note-body p:last-child { margin-bottom: 0; }
+    .reload-latest-btn {
+      display: block; width: 240px; max-width: 100%; margin: 12px auto 0;
+      padding: 9px 16px 11px; background: var(--surface);
+      border: 1.5px solid var(--border); border-radius: 12px;
+      font-family: 'Zen Maru Gothic', sans-serif; font-size: 13px; font-weight: 700;
+      color: var(--text-sub); letter-spacing: .04em; cursor: pointer;
+      transition: background .15s; -webkit-tap-highlight-color: transparent;
+    }
+    .reload-latest-btn:hover { background: #F1F8F8; }
+    .reload-latest-btn:active { transform: scale(.97); }
+
+    .x-footer-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 2px 0; }
+    .x-footer-icons { display: flex; align-items: center; gap: 8px; }
+    .x-icon-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 30px; height: 30px; border-radius: 6px;
+      border: 1.5px solid var(--border); background: var(--surface);
+      text-decoration: none; transition: background .2s, border-color .2s;
+      -webkit-tap-highlight-color: transparent; position: relative;
+    }
+    .x-icon-btn svg { fill: var(--text-sub); }
+    .x-icon-btn:hover { background: #F1F8F8; border-color: var(--border); }
+    .last-updated { font-size: 10px; color: var(--text-sub); letter-spacing: .06em; opacity: .85; }
+    @media (hover: hover) {
+      .x-icon-btn::after {
+        content: attr(data-tooltip);
+        position: absolute; bottom: calc(100% + 6px); left: 0;
+        transform: translateY(4px);
+        background: var(--text); color: #fff;
+        font-size: 10px; letter-spacing: .04em;
+        padding: 4px 8px; border-radius: 6px; white-space: nowrap;
+        opacity: 0; pointer-events: none; transition: opacity .15s, transform .15s; z-index: 20;
+      }
+      .x-icon-btn:hover::after { opacity: .88; transform: translateY(0); }
+    }
+
+    /* ===== TOPへ戻る ===== */
+    .top-btn {
+      position: fixed; right: 18px; bottom: calc(86px + env(safe-area-inset-bottom));
+      width: 46px; height: 46px; border-radius: 50%;
+      background: var(--primary); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; font-size: 11px; font-weight: 700; letter-spacing: .02em;
+      box-shadow: 0 4px 14px rgba(79,135,146,.30);
+      opacity: 0; visibility: hidden; transform: translateY(8px);
+      transition: opacity .2s, transform .2s, visibility .2s;
+      z-index: 30; -webkit-tap-highlight-color: transparent;
+    }
+    .top-btn.show { opacity: 1; visibility: visible; transform: translateY(0); }
+    .top-btn:hover { filter: brightness(.92); }
+    .top-btn:active { transform: scale(.94); }
+  </style>
+</head>
+<body id="top">
+
+<header>
+  <h1>ホームリフレメニュー</h1>
+  <h2>Home Refre Menu</h2>
+  <div class="title-ja-sub">メニューを選んで、注文をLINEで送れます</div>
+  <a class="brand" href="https://webkorisu.github.io/yucchis-portal/" target="_blank" rel="noopener noreferrer" aria-label="✿ YUCCHIのアプリ一覧を開く"><span class="brand-deco">✿</span>&nbsp;&nbsp;Y&nbsp;U&nbsp;C&nbsp;C&nbsp;H&nbsp;I&nbsp;&nbsp;<span class="brand-deco">✿</span></a>
+  <div class="data-hint">データはこの端末の中に保存されます</div>
+</header>
+
+<main class="wrap">
+  <div class="note">
+    <div class="ln-wrap"><span class="ln"><svg class="deco" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><ellipse cx="12" cy="5.6" rx="3.6" ry="4.6"/><ellipse cx="12" cy="5.6" rx="3.6" ry="4.6" transform="rotate(72 12 12)"/><ellipse cx="12" cy="5.6" rx="3.6" ry="4.6" transform="rotate(144 12 12)"/><ellipse cx="12" cy="5.6" rx="3.6" ry="4.6" transform="rotate(216 12 12)"/><ellipse cx="12" cy="5.6" rx="3.6" ry="4.6" transform="rotate(288 12 12)"/></g><circle cx="12" cy="12" r="2" fill="#fff"/></svg><span class="tx">ご希望のメニューの<span class="plus-chip"><svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><line x1="12" y1="5" x2="12" y2="19"/></svg></span>を押して、セット数を決めてください</span></span>
+    <span class="ln"><svg class="deco" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><ellipse cx="12" cy="5.6" rx="3.6" ry="4.6"/><ellipse cx="12" cy="5.6" rx="3.6" ry="4.6" transform="rotate(72 12 12)"/><ellipse cx="12" cy="5.6" rx="3.6" ry="4.6" transform="rotate(144 12 12)"/><ellipse cx="12" cy="5.6" rx="3.6" ry="4.6" transform="rotate(216 12 12)"/><ellipse cx="12" cy="5.6" rx="3.6" ry="4.6" transform="rotate(288 12 12)"/></g><circle cx="12" cy="12" r="2" fill="#fff"/></svg><span class="tx">下の「注文を確認」からLINEで送信してください</span></span></div>
+  </div>
+
+  <div class="card name-card">
+    <label for="custName">お名前<span class="req">必須</span></label>
+    <input id="custName" type="text" maxlength="20" autocomplete="off">
+    <span class="sama">様</span>
+  </div>
+
+  <div class="name-hint">※ニックネームも可</div>
+
+  <div id="menuList"></div>
+
+  <button type="button" class="small-link" id="clearBtn">選択したメニューをすべて消す</button>
+</main>
+
+<!-- 下の合計バー -->
+<div class="bar">
+  <div class="bar-in">
+    <div class="bar-sum">
+      <div class="bar-time" id="barTime">0品 ・ 0分</div>
+      <div class="bar-price" id="barPrice">¥0</div>
+    </div>
+    <button type="button" class="btn" id="confirmBtn" disabled>注文を確認</button>
+  </div>
+</div>
+
+<!-- 注文確認 -->
+<div class="overlay" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="orderTitle">
+  <div class="modal">
+    <h3 id="orderTitle">Order</h3>
+    <div class="sub">ご注文内容</div>
+    <div class="o-name" id="oName"></div>
+    <div class="o-list" id="oList"></div>
+    <div class="o-total">
+      <div><span>施術時間</span><span id="oMin"></span></div>
+      <div class="big"><span>サービス料金</span><span id="oPrice"></span></div>
+    </div>
+    <div class="m-btns">
+      <button type="button" class="btn block" id="sendBtn">LINEで送る</button>
+      <button type="button" class="btn ghost block" id="copyBtn">文章をコピー</button>
+    </div>
+    <div class="m-hint">LINEが出ないときは<br>「文章をコピー」してLINEに貼り付けてください</div>
+    <div style="text-align:center"><button type="button" class="m-back" id="orderBack">戻る</button></div>
+  </div>
+</div>
+
+<!-- ぜんぶ消す確認 -->
+<div class="overlay" id="clearModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="msg">選択したメニューを<br>すべて消しますか？</div>
+    <div class="m-row2" style="margin-bottom:12px">
+      <button type="button" class="btn ghost" id="clearNo">やめる</button>
+      <button type="button" class="btn" id="clearYes">消す</button>
+    </div>
+  </div>
+</div>
+
+<div class="foot">
+  <div class="foot-stack">
+    <div class="data-note" id="aboutNote">
+      <button class="data-note-btn" onclick="toggleAboutNote()">
+        <span>✿ このアプリについて</span>
+        <span class="data-note-arrow">▼</span>
+      </button>
+      <div class="data-note-body">
+        <p>このアプリは、おうちでのリフレのメニュー選びを、ちょっと楽しく便利にするために作られた個人制作のツールです。</p>
+        <p>時間や料金は、変動することがあります。</p>
+        <p>作者（YUCCHI）は、アプリの内容・結果によって生じたいかなる損害についても責任を負いかねます。あらかじめご了承ください。</p>
+        <p>このアプリのコード・デザインは、作者（YUCCHI）が制作したものです。コードやデザインをそのまま複製・再配布・販売することはご遠慮ください。</p>
+      </div>
+    </div>
+    <div class="data-note" id="dataNote">
+      <button class="data-note-btn" onclick="toggleDataNote()">
+        <span>✿ データについて</span>
+        <span class="data-note-arrow">▼</span>
+      </button>
+      <div class="data-note-body">
+        <p>選んだメニューとお名前は、この端末のブラウザに保存されます。端末が異なると共有されません。</p>
+        <p>注文は、「LINEで送る」を押したときだけ、あなたが選んだ相手に文章として渡ります。アプリが自動で送ることはありません。</p>
+        <p>ブラウザの「履歴を消去」や「キャッシュ削除」を行うと、保存されたデータが消える場合があります。</p>
+        <p>ホーム画面（PCはデスクトップ）に追加して使うと、更新がすぐに反映されないことがあります。その時は、アプリを閉じて開き直すか、下のボタンで読み込み直してください。（保存データが消えることはありません）</p>
+        <button type="button" class="reload-latest-btn" onclick="reloadLatestVersion()">🔄 最新版を読み込み直す</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="x-footer-row">
+    <div class="x-footer-icons">
+      <a href="https://webkorisu.github.io/yucchis-portal/" target="_blank" rel="noopener noreferrer"
+         aria-label="✿ YUCCHIのアプリ一覧を開く" data-tooltip="アプリ一覧へ" class="x-icon-btn">
+        <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12.74 1.67 L22 10 L22 20.5 Q22 22 20.5 22 L14.5 22 L14.5 15 L9.5 15 L9.5 22 L3.5 22 Q2 22 2 20.5 L2 10 L11.26 1.67 Q12 1 12.74 1.67 Z"/>
+        </svg>
+      </a>
+    </div>
+    <div class="last-updated">最終更新：2026.12.13</div>
+  </div>
+</div>
+
+<a href="#top" class="top-btn" id="topBtn" aria-label="ページの一番上に戻る">TOP</a>
+<div class="share-toast" id="shareToast" role="status" aria-live="polite"></div>
+
+<script>
+function toggleAboutNote() { document.getElementById('aboutNote').classList.toggle('open'); }
+function toggleDataNote() { document.getElementById('dataNote').classList.toggle('open'); }
+function reloadLatestVersion() { location.href = location.pathname + '?v=' + Date.now(); }
+
+(function () {
+  'use strict';
+
+  var STORE_KEY = 'yucchi_refre_order_v1';   // 保存キー名は変えない（データが消えるため）
+  var MENU_DATE = '2026.12.13';
+  var MAX_SET = 20;
+
+  /* メニュー表：[注文番号, メニュー名, 1セットの分, 1セットの料金, ひとこと] */
+  var MENU = [
+    { part: 'フェイシャル', items: [
+      [1, '顔そり', 2, 40], [2, '化粧水（スキンケア）', 1, 20], [3, 'クリーム（スキンケア）', 1, 30],
+      [4, 'オイルマッサージ', 1, 30], [5, 'まゆげマッサージ', 2, 40], [6, '顔つぼ', 5, 120],
+      [7, 'リンパマッサージ', 3, 100] ] },
+    { part: 'ネック', items: [ [8, '首マッサージ', 3, 100], [9, 'ホットタオル', 2, 40] ] },
+    { part: 'ヘッド', items: [
+      [10, 'シャンプー', 10, 200], [11, '※ドライヘッドスパ', 5, 120, '※頭皮が清潔な時に限ります。'],
+      [12, 'オイルヘッドスパ', 5, 150], [13, 'ヘアカット', 15, 400], [14, '耳かき', 5, 80],
+      [15, 'アイスノン枕', 30, 20] ] },
+    { part: 'ボディ', items: [
+      [16, 'ベポラップ', 2, 20], [17, '肩マッサージ', 5, 100], [18, '背中マッサージ', 5, 120],
+      [19, '腰マッサージ', 5, 120] ] },
+    { part: 'ハンド', items: [ [20, '手のつぼ', 5, 60] ] },
+    { part: 'アーム', items: [ [21, '腕のつぼ', 5, 60], [22, 'C触覚線維活性化', 5, 50] ] },
+    { part: 'レッグ', items: [ [23, 'ふくらはぎのつぼ', 5, 80] ] },
+    { part: 'フット', items: [ [24, '足裏のつぼ', 5, 100] ] },
+    { part: 'おまけ', items: [
+      [25, 'ヒーリングミュージック', 1, 0], [26, 'アイマスク', 1, 0], [27, 'ミントスプレー', 1, 0] ] }
+  ];
+
+  var ITEMS = [];
+  MENU.forEach(function (g) {
+    g.items.forEach(function (a) {
+      ITEMS.push({ id: a[0], part: g.part, name: a[1], min: a[2], price: a[3], note: a[4] || '' });
+    });
+  });
+
+  var state = { name: '', qty: {} };
+  var refs = {};
+  var groups = [];
+
+  function $(id) { return document.getElementById(id); }
+  function yen(n) { return '¥' + n.toLocaleString('ja-JP'); }
+
+  /* ---- 保存・読み込み ---- */
+  function save() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      var d = JSON.parse(raw);
+      if (d && typeof d.name === 'string') state.name = d.name;
+      if (d && d.qty && typeof d.qty === 'object') {
+        ITEMS.forEach(function (it) {
+          var n = parseInt(d.qty[it.id], 10);
+          if (n > 0) state.qty[it.id] = Math.min(n, MAX_SET);
+        });
+      }
+    } catch (e) {}
+  }
+
+  /* ---- 計算 ---- */
+  function calc() {
+    var list = [], min = 0, price = 0, sets = 0;
+    ITEMS.forEach(function (it) {
+      var n = state.qty[it.id] || 0;
+      if (n > 0) {
+        list.push({ id: it.id, name: it.name, min: it.min, price: it.price, n: n });
+        min += it.min * n;
+        price += it.price * n;
+        sets += n;
+      }
+    });
+    return { items: list, min: min, price: price, sets: sets };
+  }
+
+  /* ---- 画面を作る ---- */
+  function svgIcon(plus) {
+    return '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/>' +
+      (plus ? '<line x1="12" y1="5" x2="12" y2="19"/>' : '') + '</svg>';
+  }
+
+  function buildMenu() {
+    var root = $('menuList');
+    MENU.forEach(function (g) {
+      var acc = document.createElement('div');
+      acc.className = 'acc';
+      var head = document.createElement('button');
+      head.type = 'button';
+      head.className = 'acc-btn';
+      head.setAttribute('aria-expanded', 'false');
+      var ttl = document.createElement('span');
+      ttl.className = 'acc-title';
+      ttl.textContent = g.part;
+      var badge = document.createElement('span');
+      badge.className = 'acc-badge';
+      var arrow = document.createElement('span');
+      arrow.className = 'acc-arrow';
+      arrow.textContent = '▼';
+      head.appendChild(ttl);
+      head.appendChild(badge);
+      head.appendChild(arrow);
+      head.addEventListener('click', function () {
+        var o = acc.classList.toggle('open');
+        head.setAttribute('aria-expanded', o ? 'true' : 'false');
+      });
+      var card = document.createElement('div');
+      card.className = 'acc-body';
+      acc.appendChild(head);
+      acc.appendChild(card);
+      groups.push({ part: g.part, acc: acc, head: head, badge: badge, ids: g.items.map(function (a) { return a[0]; }) });
+      g.items.forEach(function (a) {
+        var id = a[0];
+        var it = ITEMS.filter(function (x) { return x.id === id; })[0];
+        var row = document.createElement('div');
+        row.className = 'row';
+
+        var no = document.createElement('div');
+        no.className = 'no';
+        no.textContent = it.id;
+
+        var info = document.createElement('div');
+        info.className = 'info';
+        var nm = document.createElement('div');
+        nm.className = 'nm';
+        nm.textContent = it.name;
+        var meta = document.createElement('div');
+        meta.className = 'meta';
+        meta.textContent = it.min + '分 ／ ' + (it.price === 0 ? 'サービス' : yen(it.price));
+        info.appendChild(nm);
+        info.appendChild(meta);
+        if (it.note) {
+          var tip = document.createElement('div');
+          tip.className = 'tip';
+          tip.textContent = it.note;
+          info.appendChild(tip);
+        }
+
+        var st = document.createElement('div');
+        st.className = 'stepper';
+        var minus = document.createElement('button');
+        minus.type = 'button';
+        minus.className = 'step-btn minus';
+        minus.setAttribute('aria-label', it.name + 'のセット数を減らす');
+        minus.innerHTML = svgIcon(false);
+        minus.addEventListener('click', function () { change(it.id, -1); });
+        var cnt = document.createElement('div');
+        cnt.className = 'cnt';
+        var plus = document.createElement('button');
+        plus.type = 'button';
+        plus.className = 'step-btn plus';
+        plus.setAttribute('aria-label', it.name + 'のセット数を増やす');
+        plus.innerHTML = svgIcon(true);
+        plus.addEventListener('click', function () { change(it.id, 1); });
+        st.appendChild(minus);
+        st.appendChild(cnt);
+        st.appendChild(plus);
+
+        row.appendChild(no);
+        row.appendChild(info);
+        row.appendChild(st);
+        card.appendChild(row);
+        refs[it.id] = { row: row, cnt: cnt, minus: minus, plus: plus };
+      });
+      root.appendChild(acc);
+    });
+  }
+
+  function updateRow(id) {
+    var n = state.qty[id] || 0;
+    var r = refs[id];
+    r.cnt.textContent = n;
+    r.row.classList.toggle('on', n > 0);
+    r.minus.disabled = n === 0;
+    r.plus.disabled = n >= MAX_SET;
+  }
+
+  function updateBar() {
+    var c = calc();
+    $('barTime').textContent = c.sets + 'セット ・ ' + c.min + '分';
+    $('barPrice').textContent = yen(c.price);
+    $('confirmBtn').disabled = c.sets === 0;
+    groups.forEach(function (g) {
+      var n = 0;
+      g.ids.forEach(function (id) { n += state.qty[id] || 0; });
+      g.badge.textContent = n;
+      g.badge.classList.toggle('show', n > 0);
+    });
+  }
+
+  function change(id, d) {
+    var n = (state.qty[id] || 0) + d;
+    n = Math.max(0, Math.min(MAX_SET, n));
+    if (n === 0) { delete state.qty[id]; } else { state.qty[id] = n; }
+    updateRow(id);
+    updateBar();
+    save();
+  }
+
+  /* ---- 注文の文章 ---- */
+  function buildText() {
+    var c = calc();
+    var d = new Date();
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    var lines = ['✿ リフレ ご注文 ✿'];
+    var nm = state.name.trim();
+    if (nm) lines.push(nm + ' 様');
+    lines.push(d.getFullYear() + '/' + p(d.getMonth() + 1) + '/' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()));
+    lines.push('');
+    c.items.forEach(function (i) {
+      lines.push('・' + i.name.replace(/^※/, '') + ' ×' + i.n + '（' + (i.min * i.n) + '分 / ' + yen(i.price * i.n) + '）');
+    });
+    lines.push('');
+    lines.push('施術時間：' + c.min + '分');
+    lines.push('サービス料金：' + yen(c.price));
+    return lines.join('\n');
+  }
+
+  /* ---- コピー・トースト ---- */
+  function copyPlain(text) {
+    return new Promise(function (resolve) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () { resolve(true); }, function () { resolve(fallback()); });
+          return;
+        }
+      } catch (e) {}
+      resolve(fallback());
+      function fallback() {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        } catch (e) { return false; }
+      }
+    });
+  }
+
+  var toastTimer = null;
+  function showToast(msg, btn) {
+    var t = $('shareToast');
+    t.textContent = msg;
+    t.classList.remove('show');
+    var tw = t.offsetWidth, th = t.offsetHeight;
+    var vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    var left = 8, top = 8;
+    if (btn) {
+      var r = btn.getBoundingClientRect();
+      left = r.left + r.width / 2 - tw / 2;
+      top = r.bottom + 8;
+      if (top + th > vh - 8) top = r.top - th - 8;
+    }
+    left = Math.max(8, Math.min(left, vw - tw - 8));
+    top = Math.max(8, top);
+    t.style.left = left + 'px';
+    t.style.top = top + 'px';
+    void t.offsetWidth;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+
+  /* ---- 送る・コピー ---- */
+  function sendOrder(btn) {
+    var text = buildText();
+    if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+      navigator.share({ text: text }).catch(function () {});
+      return;
+    }
+    copyPlain(text).then(function (ok) {
+      showToast(ok ? 'コピーしました。LINEに貼り付けてください' : 'コピーできませんでした', btn);
+    });
+  }
+  function copyOrder(btn) {
+    copyPlain(buildText()).then(function (ok) {
+      showToast(ok ? 'コピーしました' : 'コピーできませんでした', btn);
+    });
+  }
+
+  /* ---- モーダル ---- */
+  function openModal(id) {
+    $(id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    $(id).classList.remove('open');
+    if (!document.querySelector('.overlay.open')) document.body.style.overflow = '';
+  }
+
+  function openOrder() {
+    var c = calc();
+    if (c.sets === 0) return;
+    var nm = state.name.trim();
+    if (!nm) {
+      var inp = $('custName');
+      inp.classList.add('err');
+      inp.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      inp.focus({ preventScroll: true });
+      setTimeout(function () { showToast('お名前を入れてください', inp); }, 350);
+      return;
+    }
+    $('oName').textContent = nm ? nm + ' 様' : '';
+    $('oName').style.display = nm ? '' : 'none';
+    var list = $('oList');
+    list.innerHTML = '';
+    c.items.forEach(function (i) {
+      var line = document.createElement('div');
+      line.className = 'o-line';
+      var l = document.createElement('div');
+      l.className = 'l';
+      l.textContent = i.name.replace(/^※/, '') + ' ×' + i.n;
+      var s = document.createElement('small');
+      s.textContent = (i.min * i.n) + '分';
+      l.appendChild(s);
+      var r = document.createElement('div');
+      r.className = 'r';
+      r.textContent = yen(i.price * i.n);
+      line.appendChild(l);
+      line.appendChild(r);
+      list.appendChild(line);
+    });
+    $('oMin').textContent = c.min + '分';
+    $('oPrice').textContent = yen(c.price);
+    openModal('orderModal');
+  }
+
+  function clearAll() {
+    state.qty = {};
+    ITEMS.forEach(function (it) { updateRow(it.id); });
+    updateBar();
+    save();
+  }
+
+  /* ---- はじめ ---- */
+  load();
+  buildMenu();
+  ITEMS.forEach(function (it) { updateRow(it.id); });
+  $('custName').value = state.name;
+  updateBar();
+  $('custName').addEventListener('input', function (e) { state.name = e.target.value; e.target.classList.remove('err'); save(); });
+  $('confirmBtn').addEventListener('click', openOrder);
+  $('sendBtn').addEventListener('click', function (e) { sendOrder(e.currentTarget); });
+  $('copyBtn').addEventListener('click', function (e) { copyOrder(e.currentTarget); });
+  $('orderBack').addEventListener('click', function () { closeModal('orderModal'); });
+  $('clearBtn').addEventListener('click', function () {
+    if (calc().sets === 0) return;
+    openModal('clearModal');
+  });
+  $('clearNo').addEventListener('click', function () { closeModal('clearModal'); });
+  $('clearYes').addEventListener('click', function () { clearAll(); closeModal('clearModal'); });
+  ['orderModal', 'clearModal'].forEach(function (id) {
+    $(id).addEventListener('click', function (e) { if (e.target === e.currentTarget) closeModal(id); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { closeModal('orderModal'); closeModal('clearModal'); }
+  });
+
+  var topBtn = $('topBtn');
+  window.addEventListener('scroll', function () {
+    topBtn.classList.toggle('show', window.scrollY > 400);
+  }, { passive: true });
+  topBtn.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
