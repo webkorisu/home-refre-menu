@@ -279,6 +279,7 @@
     .modal .msg { text-align: center; font-size: 13px; line-height: 1.9; margin: 10px 0 16px; text-wrap: balance; word-break: auto-phrase; }
     .o-name { text-align: center; font-size: 15px; font-weight: 700; margin-bottom: 8px; }
     .o-list { border-top: 1px solid var(--border); }
+    .o-part { font-size: 11px; font-weight: 700; color: var(--brand); letter-spacing: .12em; padding: 10px 2px 2px; }
     .o-line { display: flex; justify-content: space-between; gap: 10px; padding: 8px 2px; border-bottom: 1px solid var(--border); font-size: 14px; }
     .o-line .l small { display: block; font-size: 11px; color: var(--text-sub); }
     .o-line .r { white-space: nowrap; font-weight: 500; }
@@ -340,7 +341,7 @@
     }
     .x-icon-btn svg { fill: var(--text-sub); }
     .x-icon-btn:hover { background: #F1F8F8; border-color: var(--border); }
-    .last-updated { font-size: 10px; color: var(--text-sub); letter-spacing: .06em; opacity: .85; }
+    .last-updated { margin-left: auto; font-size: 10px; color: var(--text-sub); letter-spacing: .06em; opacity: .85; }
     @media (hover: hover) {
       .x-icon-btn::after {
         content: attr(data-tooltip);
@@ -377,7 +378,7 @@
   <h1>ホームリフレメニュー</h1>
   <h2>Home Refre Menu</h2>
   <div class="title-ja-sub">メニューを選んで、注文をLINEで送れます</div>
-  <a class="brand" href="https://webkorisu.github.io/yucchis-portal/" target="_blank" rel="noopener noreferrer" aria-label="✿ YUCCHIのアプリ一覧を開く"><span class="brand-deco">✿</span>&nbsp;&nbsp;Y&nbsp;U&nbsp;C&nbsp;C&nbsp;H&nbsp;I&nbsp;&nbsp;<span class="brand-deco">✿</span></a>
+  <div class="brand"><span class="brand-deco">✿</span>&nbsp;&nbsp;Y&nbsp;U&nbsp;C&nbsp;C&nbsp;H&nbsp;I&nbsp;&nbsp;<span class="brand-deco">✿</span></div>
   <div class="data-hint">データはこの端末の中に保存されます</div>
 </header>
 
@@ -472,14 +473,6 @@
   </div>
 
   <div class="x-footer-row">
-    <div class="x-footer-icons">
-      <a href="https://webkorisu.github.io/yucchis-portal/" target="_blank" rel="noopener noreferrer"
-         aria-label="✿ YUCCHIのアプリ一覧を開く" data-tooltip="アプリ一覧へ" class="x-icon-btn">
-        <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12.74 1.67 L22 10 L22 20.5 Q22 22 20.5 22 L14.5 22 L14.5 15 L9.5 15 L9.5 22 L3.5 22 Q2 22 2 20.5 L2 10 L11.26 1.67 Q12 1 12.74 1.67 Z"/>
-        </svg>
-      </a>
-    </div>
     <div class="last-updated">最終更新：2026.12.13</div>
   </div>
 </div>
@@ -498,6 +491,8 @@ function reloadLatestVersion() { location.href = location.pathname + '?v=' + Dat
   var STORE_KEY = 'yucchi_refre_order_v1';   // 保存キー名は変えない（データが消えるため）
   var MENU_DATE = '2026.12.13';
   var MAX_SET = 20;
+  function isFree(it) { return it.min === 0 && it.price === 0; }   // 無料サービス（時間の制限なし・1つだけ）
+  function maxOf(id) { for (var k = 0; k < ITEMS.length; k++) { if (ITEMS[k].id === id) return isFree(ITEMS[k]) ? 1 : MAX_SET; } return MAX_SET; }
 
   /* メニュー表：[注文番号, メニュー名, 1セットの分, 1セットの料金, ひとこと] */
   var MENU = [
@@ -517,8 +512,8 @@ function reloadLatestVersion() { location.href = location.pathname + '?v=' + Dat
     { part: 'アーム', items: [ [21, '腕のつぼ', 5, 60], [22, 'C触覚線維活性化', 5, 50] ] },
     { part: 'レッグ', items: [ [23, 'ふくらはぎのつぼ', 5, 80] ] },
     { part: 'フット', items: [ [24, '足裏のつぼ', 5, 100] ] },
-    { part: 'おまけ', items: [
-      [25, 'ヒーリングミュージック', 1, 0], [26, 'アイマスク', 1, 0], [27, 'ミントスプレー', 1, 0] ] }
+    { part: '無料サービス', items: [
+      [25, 'ヒーリングミュージック', 0, 0], [26, 'アイマスク', 0, 0], [27, 'ミントスプレー', 0, 0] ] }
   ];
 
   var ITEMS = [];
@@ -548,7 +543,7 @@ function reloadLatestVersion() { location.href = location.pathname + '?v=' + Dat
       if (d && d.qty && typeof d.qty === 'object') {
         ITEMS.forEach(function (it) {
           var n = parseInt(d.qty[it.id], 10);
-          if (n > 0) state.qty[it.id] = Math.min(n, MAX_SET);
+          if (n > 0) state.qty[it.id] = Math.min(n, isFree(it) ? 1 : MAX_SET);
         });
       }
     } catch (e) {}
@@ -560,10 +555,10 @@ function reloadLatestVersion() { location.href = location.pathname + '?v=' + Dat
     ITEMS.forEach(function (it) {
       var n = state.qty[it.id] || 0;
       if (n > 0) {
-        list.push({ id: it.id, name: it.name, min: it.min, price: it.price, n: n });
+        list.push({ id: it.id, part: it.part, name: it.name, min: it.min, price: it.price, n: n });
         min += it.min * n;
         price += it.price * n;
-        sets += n;
+        if (!isFree(it)) sets += n;
       }
     });
     return { items: list, min: min, price: price, sets: sets };
@@ -621,7 +616,7 @@ function reloadLatestVersion() { location.href = location.pathname + '?v=' + Dat
         nm.textContent = it.name;
         var meta = document.createElement('div');
         meta.className = 'meta';
-        meta.textContent = it.min + '分 ／ ' + (it.price === 0 ? 'サービス' : yen(it.price));
+        meta.textContent = isFree(it) ? '無料 ／ 時間の制限なし' : it.min + '分 ／ ' + yen(it.price);
         info.appendChild(nm);
         info.appendChild(meta);
         if (it.note) {
@@ -667,14 +662,14 @@ function reloadLatestVersion() { location.href = location.pathname + '?v=' + Dat
     r.cnt.textContent = n;
     r.row.classList.toggle('on', n > 0);
     r.minus.disabled = n === 0;
-    r.plus.disabled = n >= MAX_SET;
+    r.plus.disabled = n >= maxOf(id);
   }
 
   function updateBar() {
     var c = calc();
     $('barTime').textContent = c.sets + 'セット ・ ' + c.min + '分';
     $('barPrice').textContent = yen(c.price);
-    $('confirmBtn').disabled = c.sets === 0;
+    $('confirmBtn').disabled = c.items.length === 0;
     groups.forEach(function (g) {
       var n = 0;
       g.ids.forEach(function (id) { n += state.qty[id] || 0; });
@@ -685,7 +680,7 @@ function reloadLatestVersion() { location.href = location.pathname + '?v=' + Dat
 
   function change(id, d) {
     var n = (state.qty[id] || 0) + d;
-    n = Math.max(0, Math.min(MAX_SET, n));
+    n = Math.max(0, Math.min(maxOf(id), n));
     if (n === 0) { delete state.qty[id]; } else { state.qty[id] = n; }
     updateRow(id);
     updateBar();
@@ -702,8 +697,15 @@ function reloadLatestVersion() { location.href = location.pathname + '?v=' + Dat
     if (nm) lines.push(nm + ' 様');
     lines.push(d.getFullYear() + '/' + p(d.getMonth() + 1) + '/' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()));
     lines.push('');
+    var lastPart = '';
     c.items.forEach(function (i) {
-      lines.push('・' + i.name.replace(/^※/, '') + ' ×' + i.n + '（' + (i.min * i.n) + '分 / ' + yen(i.price * i.n) + '）');
+      if (i.part !== lastPart) {
+        if (lastPart) lines.push('');
+        lines.push('【' + i.part + '】');
+        lastPart = i.part;
+      }
+      if (isFree(i)) lines.push('・' + i.name.replace(/^※/, '') + '（無料）');
+      else lines.push('・' + i.name.replace(/^※/, '') + ' ×' + i.n + '（' + (i.min * i.n) + '分 / ' + yen(i.price * i.n) + '）');
     });
     lines.push('');
     lines.push('施術時間：' + c.min + '分');
@@ -790,7 +792,7 @@ function reloadLatestVersion() { location.href = location.pathname + '?v=' + Dat
 
   function openOrder() {
     var c = calc();
-    if (c.sets === 0) return;
+    if (c.items.length === 0) return;
     var nm = state.name.trim();
     if (!nm) {
       var inp = $('custName');
@@ -804,18 +806,26 @@ function reloadLatestVersion() { location.href = location.pathname + '?v=' + Dat
     $('oName').style.display = nm ? '' : 'none';
     var list = $('oList');
     list.innerHTML = '';
+    var lastPart = '';
     c.items.forEach(function (i) {
+      if (i.part !== lastPart) {
+        var ph = document.createElement('div');
+        ph.className = 'o-part';
+        ph.textContent = '✿ ' + i.part;
+        list.appendChild(ph);
+        lastPart = i.part;
+      }
       var line = document.createElement('div');
       line.className = 'o-line';
       var l = document.createElement('div');
       l.className = 'l';
-      l.textContent = i.name.replace(/^※/, '') + ' ×' + i.n;
+      l.textContent = i.name.replace(/^※/, '') + (isFree(i) ? '' : ' ×' + i.n);
       var s = document.createElement('small');
-      s.textContent = (i.min * i.n) + '分';
+      s.textContent = isFree(i) ? '時間の制限なし' : (i.min * i.n) + '分';
       l.appendChild(s);
       var r = document.createElement('div');
       r.className = 'r';
-      r.textContent = yen(i.price * i.n);
+      r.textContent = isFree(i) ? '無料' : yen(i.price * i.n);
       line.appendChild(l);
       line.appendChild(r);
       list.appendChild(line);
@@ -844,7 +854,7 @@ function reloadLatestVersion() { location.href = location.pathname + '?v=' + Dat
   $('copyBtn').addEventListener('click', function (e) { copyOrder(e.currentTarget); });
   $('orderBack').addEventListener('click', function () { closeModal('orderModal'); });
   $('clearBtn').addEventListener('click', function () {
-    if (calc().sets === 0) return;
+    if (calc().items.length === 0) return;
     openModal('clearModal');
   });
   $('clearNo').addEventListener('click', function () { closeModal('clearModal'); });
