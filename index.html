@@ -138,8 +138,8 @@
     @media (max-width: 340px) { .note .ln { white-space: normal; } }
     .plus-chip {
       display: inline-flex; align-items: center; justify-content: center;
-      width: 20px; height: 20px; border-radius: 50%;
-      background: var(--primary); vertical-align: middle; position: relative; top: -3px; margin: 0 1px;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--primary); vertical-align: middle; position: relative; top: -2px; margin: 0 1px;
     }
     .plus-chip svg { stroke: #fff; fill: none; stroke-width: 2.4; stroke-linecap: round; }
 
@@ -199,10 +199,10 @@
     .sec-div::before, .sec-div::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 
     /* ===== メニュー行 ===== */
-    .row { display: flex; align-items: center; gap: 10px; padding: 10px 12px 10px 10px; border-top: 1px solid var(--border); transition: background .15s; }
+    .row { display: flex; align-items: center; gap: 10px; padding: 10px 12px 10px 20px; border-top: 1px solid var(--border); transition: background .15s; }
     .row:first-child { border-top: none; }
     .row.on { background: var(--secondary); }
-    .no { width: 22px; text-align: right; font-size: 11px; color: var(--text-sub); opacity: .7; flex-shrink: 0; }
+    @media (hover: hover) { .row:hover { background: #F8F1F1; } .row.on:hover { background: #F8F1F1; } }
     .info { flex: 1; min-width: 0; }
     .nm { font-size: 15px; font-weight: 500; line-height: 1.45; }
     .meta { font-size: 12px; color: var(--text-sub); letter-spacing: .03em; }
@@ -501,7 +501,7 @@ function reloadLatestVersion() { location.href = location.pathname + '?v=' + Dat
       [1, '顔そり', 2, 40], [2, '化粧水（スキンケア）', 1, 20], [3, 'クリーム（スキンケア）', 1, 30],
       [4, 'オイルマッサージ', 1, 30], [5, 'まゆげマッサージ', 2, 40], [6, '顔つぼ', 5, 120],
       [7, 'リンパマッサージ', 3, 100] ] },
-    { part: 'ネック', items: [ [8, '首マッサージ', 3, 100], [9, 'ホットタオル', 2, 40] ] },
+    { part: 'ネック', items: [ [8, '首マッサージ', 3, 100] ] },
     { part: 'ヘッド', items: [
       [10, 'シャンプー', 10, 200], [11, '※ドライヘッドスパ', 5, 120, '※頭皮が清潔な時に限ります。'],
       [12, 'オイルヘッドスパ', 5, 150], [13, 'ヘアカット', 15, 400], [14, '耳かき', 5, 80] ] },
@@ -512,7 +512,7 @@ function reloadLatestVersion() { location.href = location.pathname + '?v=' + Dat
     { part: 'アーム', items: [ [21, '腕のつぼ', 5, 60], [22, 'C触覚線維活性化', 5, 50] ] },
     { part: 'レッグ', items: [ [23, 'ふくらはぎのつぼ', 5, 80] ] },
     { part: 'フット', items: [ [24, '足裏のつぼ', 5, 100] ] },
-    { part: 'オプション', items: [ [15, 'アイスノン枕', 0, 20], [16, 'ベポラップ', 0, 20] ] },
+    { part: 'オプション', items: [ [15, 'アイスノン枕', 0, 20], [9, 'ホットタオル', 0, 20], [16, 'ベポラップ', 0, 20] ] },
     { part: '無料サービス', items: [
       [25, 'ヒーリングミュージック', 0, 0], [26, 'アイマスク', 0, 0], [27, 'ミントスプレー', 0, 0] ] }
   ];
@@ -606,10 +606,6 @@ function reloadLatestVersion() { location.href = location.pathname + '?v=' + Dat
         var row = document.createElement('div');
         row.className = 'row';
 
-        var no = document.createElement('div');
-        no.className = 'no';
-        no.textContent = it.id;
-
         var info = document.createElement('div');
         info.className = 'info';
         var nm = document.createElement('div');
@@ -647,7 +643,6 @@ function reloadLatestVersion() { location.href = location.pathname + '?v=' + Dat
         st.appendChild(cnt);
         st.appendChild(plus);
 
-        row.appendChild(no);
         row.appendChild(info);
         row.appendChild(st);
         card.appendChild(row);
