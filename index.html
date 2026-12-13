@@ -491,8 +491,9 @@ function reloadLatestVersion() { location.href = location.pathname + '?v=' + Dat
   var STORE_KEY = 'yucchi_refre_order_v1';   // 保存キー名は変えない（データが消えるため）
   var MENU_DATE = '2026.12.13';
   var MAX_SET = 20;
-  function isFree(it) { return it.min === 0 && it.price === 0; }   // 無料サービス（時間の制限なし・1つだけ）
-  function maxOf(id) { for (var k = 0; k < ITEMS.length; k++) { if (ITEMS[k].id === id) return isFree(ITEMS[k]) ? 1 : MAX_SET; } return MAX_SET; }
+  function isFree(it) { return it.min === 0 && it.price === 0; }   // 無料サービス（時間の制限なし）
+  function isUntimed(it) { return it.min === 0; }                  // 時間を計らないもの（無料サービス・オプション）。1つだけ選べる
+  function maxOf(id) { for (var k = 0; k < ITEMS.length; k++) { if (ITEMS[k].id === id) return isUntimed(ITEMS[k]) ? 1 : MAX_SET; } return MAX_SET; }
 
   /* メニュー表：[注文番号, メニュー名, 1セットの分, 1セットの料金, ひとこと] */
   var MENU = [
@@ -503,15 +504,15 @@ function reloadLatestVersion() { location.href = location.pathname + '?v=' + Dat
     { part: 'ネック', items: [ [8, '首マッサージ', 3, 100], [9, 'ホットタオル', 2, 40] ] },
     { part: 'ヘッド', items: [
       [10, 'シャンプー', 10, 200], [11, '※ドライヘッドスパ', 5, 120, '※頭皮が清潔な時に限ります。'],
-      [12, 'オイルヘッドスパ', 5, 150], [13, 'ヘアカット', 15, 400], [14, '耳かき', 5, 80],
-      [15, 'アイスノン枕', 30, 20] ] },
+      [12, 'オイルヘッドスパ', 5, 150], [13, 'ヘアカット', 15, 400], [14, '耳かき', 5, 80] ] },
     { part: 'ボディ', items: [
-      [16, 'ベポラップ', 2, 20], [17, '肩マッサージ', 5, 100], [18, '背中マッサージ', 5, 120],
+      [17, '肩マッサージ', 5, 100], [18, '背中マッサージ', 5, 120],
       [19, '腰マッサージ', 5, 120] ] },
     { part: 'ハンド', items: [ [20, '手のつぼ', 5, 60] ] },
     { part: 'アーム', items: [ [21, '腕のつぼ', 5, 60], [22, 'C触覚線維活性化', 5, 50] ] },
     { part: 'レッグ', items: [ [23, 'ふくらはぎのつぼ', 5, 80] ] },
     { part: 'フット', items: [ [24, '足裏のつぼ', 5, 100] ] },
+    { part: 'オプション', items: [ [15, 'アイスノン枕', 0, 20], [16, 'ベポラップ', 0, 20] ] },
     { part: '無料サービス', items: [
       [25, 'ヒーリングミュージック', 0, 0], [26, 'アイマスク', 0, 0], [27, 'ミントスプレー', 0, 0] ] }
   ];
@@ -543,7 +544,7 @@ function reloadLatestVersion() { location.href = location.pathname + '?v=' + Dat
       if (d && d.qty && typeof d.qty === 'object') {
         ITEMS.forEach(function (it) {
           var n = parseInt(d.qty[it.id], 10);
-          if (n > 0) state.qty[it.id] = Math.min(n, isFree(it) ? 1 : MAX_SET);
+          if (n > 0) state.qty[it.id] = Math.min(n, isUntimed(it) ? 1 : MAX_SET);
         });
       }
     } catch (e) {}
@@ -558,7 +559,7 @@ function reloadLatestVersion() { location.href = location.pathname + '?v=' + Dat
         list.push({ id: it.id, part: it.part, name: it.name, min: it.min, price: it.price, n: n });
         min += it.min * n;
         price += it.price * n;
-        if (!isFree(it)) sets += n;
+        if (!isUntimed(it)) sets += n;
       }
     });
     return { items: list, min: min, price: price, sets: sets };
@@ -616,7 +617,7 @@ function reloadLatestVersion() { location.href = location.pathname + '?v=' + Dat
         nm.textContent = it.name;
         var meta = document.createElement('div');
         meta.className = 'meta';
-        meta.textContent = isFree(it) ? '無料 ／ 時間の制限なし' : it.min + '分 ／ ' + yen(it.price);
+        meta.textContent = isFree(it) ? '無料 ／ 時間の制限なし' : (isUntimed(it) ? yen(it.price) + ' ／ 時間の制限なし' : it.min + '分 ／ ' + yen(it.price));
         info.appendChild(nm);
         info.appendChild(meta);
         if (it.note) {
@@ -705,6 +706,7 @@ function reloadLatestVersion() { location.href = location.pathname + '?v=' + Dat
         lastPart = i.part;
       }
       if (isFree(i)) lines.push('・' + i.name.replace(/^※/, '') + '（無料）');
+      else if (isUntimed(i)) lines.push('・' + i.name.replace(/^※/, '') + '（' + yen(i.price) + '）');
       else lines.push('・' + i.name.replace(/^※/, '') + ' ×' + i.n + '（' + (i.min * i.n) + '分 / ' + yen(i.price * i.n) + '）');
     });
     lines.push('');
@@ -819,9 +821,9 @@ function reloadLatestVersion() { location.href = location.pathname + '?v=' + Dat
       line.className = 'o-line';
       var l = document.createElement('div');
       l.className = 'l';
-      l.textContent = i.name.replace(/^※/, '') + (isFree(i) ? '' : ' ×' + i.n);
+      l.textContent = i.name.replace(/^※/, '') + (isUntimed(i) ? '' : ' ×' + i.n);
       var s = document.createElement('small');
-      s.textContent = isFree(i) ? '時間の制限なし' : (i.min * i.n) + '分';
+      s.textContent = isUntimed(i) ? '時間の制限なし' : (i.min * i.n) + '分';
       l.appendChild(s);
       var r = document.createElement('div');
       r.className = 'r';
